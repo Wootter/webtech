@@ -2,13 +2,74 @@
 
 /* === tokens: colours, the three shapes, one duration and one curve === */
 :root {
+    --color-papier: hsl(47 20% 92%);
+    --color-oranje: hsl(28 78% 58%);
+    --color-groen: hsl(113 62% 64%);
+    --color-blauw: hsl(190 60% 65%);
 
+    --pijl-rechts: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%, 40% 50%);
+    --vierkant: polygon(0 0, 100% 0, 100% 50%, 100% 100%, 0 100%, 0 50%);
+    --pijl-links: polygon(40% 0, 100% 0, 60% 50%, 100% 100%, 40% 100%, 0 50%);
+
+
+    --duur: 6s;
+    --curve: ease-in-out;
+
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
 }
 
 /* === the grid in the middle of the window (4.7) === */
-
+.rooster {
+    height: 100svh;
+    background-color: var(--color-papier);
+    display: grid;
+    grid-template-columns: repeat(3, 10rem);
+    grid-template-rows: repeat(3, 8rem);
+    gap: 3rem;
+    place-content: center;
+}
 /* === the tiles: a shape and a colour that change together (8.4, 8.6) === */
-
+.tegel {
+    width: 100%;
+    height: 100%;
+    animation: changeForm var(--duur) var(--curve) infinite;
+}
+.tegel:nth-child(even){
+    animation-delay: calc(var(--duur) / -3);
+}
 /* === keyframes: three stops === */
-
+@keyframes changeForm {
+    0%, 100% {
+        clip-path: var(--pijl-rechts);
+        background-color: var(--color-oranje)
+    }
+    33% {
+        clip-path: var(--vierkant);
+        background-color: var(--color-groen);
+    }
+    66% {
+        clip-path: var(--pijl-links);
+        background-color: var(--color-blauw);
+    }
+}
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
